@@ -1,0 +1,10 @@
+name: Deploy n8n
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: n8n
+        run: docker compose up -d

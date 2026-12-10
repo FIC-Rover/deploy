@@ -1,9 +1,4 @@
-Do not modify!
-
-Each container has 1 folder.
-
-
-Use command below to run runners:
+# Use command below to run github runners:
 
 sudo ./svc.sh install
 

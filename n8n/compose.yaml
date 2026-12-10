@@ -1,0 +1,13 @@
+name: n8n
+services:
+  n8n:
+    image: docker.n8n.io/n8nio/n8n:3.5.6
+    restart: unless-stopped
+    environment:
+      GENERIC_TIMEZONE: Asia/Ho_Chi_Minh
+    ports:
+      - '127.0.0.1:5678:5678'
+    volumes:
+      - n8n-data:/home/node/.n8n
+volumes:
+  n8n-data:
