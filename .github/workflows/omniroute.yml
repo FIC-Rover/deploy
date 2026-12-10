@@ -1,0 +1,10 @@
+name: Deploy OmniRoute
+on:
+  workflow_dispatch:
+jobs:
+  deploy:
+    runs-on: self-hosted
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: omniroute
+        run: docker compose up -d

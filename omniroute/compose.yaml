@@ -1,0 +1,16 @@
+name: omniroute
+services:
+  omniroute:
+    image: cheaperinference/omniroute:latest
+    restart: unless-stopped
+    environment:
+      HOSTNAME: 0.0.0.0
+      PORT: 20128
+      DATA_DIR: /app/data
+      REQUIRE_API_KEY: 'true'
+    ports:
+      - '127.0.0.1:20128:20128'
+    volumes:
+      - omniroute-data:/app/data
+volumes:
+  omniroute-data:
