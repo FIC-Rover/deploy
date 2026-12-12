@@ -1,0 +1,20 @@
+name: nango
+services:
+  nango-server:
+    image: nangohq/nango-server:hosted-0.72.8
+    restart: unless-stopped
+    environment:
+      NANGO_SERVER_URL: ${NANGO_SERVER_URL:?}
+      NANGO_PUBLIC_CONNECT_URL: ${NANGO_PUBLIC_CONNECT_URL:?}
+      FLAG_SERVE_CONNECT_UI: 'true'
+      FLAG_AUTH_ENABLED: 'false'
+      AUTH_ALLOW_SIGNUP: 'false'
+      NANGO_DASHBOARD_USERNAME: ${NANGO_DASHBOARD_USERNAME:?}
+      NANGO_DASHBOARD_PASSWORD: ${NANGO_DASHBOARD_PASSWORD:?}
+      NANGO_ENCRYPTION_KEY: ${NANGO_ENCRYPTION_KEY:?}
+      NANGO_DATABASE_URL: ${NANGO_DATABASE_URL:?}
+      NANGO_DB_ADDITIONAL_SCHEMAS: extensions
+      RECORDS_DATABASE_STATEMENT_TIMEOUT_MS: '300000'
+    ports:
+      - '127.0.0.1:3003:8080'
+      - '127.0.0.1:3009:3009'
